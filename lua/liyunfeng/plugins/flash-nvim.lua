@@ -44,9 +44,21 @@ return {
     },
   },
   config = function()
-    vim.cmd("highlight link FlashMatch ChineseColorPinHong")
-    vim.cmd("highlight link FlashCurrent ChineseColorLangHuaGreenBackground")
-    vim.cmd("highlight link FlashLabel ChineseColorPinLanBackground")
+    local function apply_flash_highlights()
+      vim.api.nvim_set_hl(0, "FlashMatch", { link = "ChineseColorPinHong" })
+      vim.api.nvim_set_hl(0, "FlashCurrent", { link = "ChineseColorLangHuaGreenBackground" })
+      vim.api.nvim_set_hl(0, "FlashLabel", { link = "ChineseColorPinLanBackground" })
+    end
+
+    apply_flash_highlights()
+
+    vim.api.nvim_create_autocmd("ColorScheme", {
+      group = vim.api.nvim_create_augroup("liyunfeng_flash_highlights", { clear = true }),
+      callback = function()
+        require("liyunfeng.UserColors.ChineseColors").apply()
+        apply_flash_highlights()
+      end,
+    })
 
     local flash = require("flash")
 

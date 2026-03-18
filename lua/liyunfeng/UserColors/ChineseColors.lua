@@ -1,3 +1,6 @@
+local M = {}
+
+function M.apply()
 -- 2024年4月9日 09:11:07
 -- 在 Arch Linux 使用 MobaXterm 连接的时候使用终端发现 Background 不能设置 前景 ctermfg guifg 不然会和背景混在一起导致无法识别
 ----------
@@ -52,3 +55,8 @@ vim.cmd("highlight ChineseColorShanGengZiBackground  ctermbg=103 guibg=#61649f c
 -- #92b3a5
 vim.cmd("highlight ChineseColorLangHuaGreen ctermfg=151 guifg=#92b3a5 cterm=italic gui=italic")
 vim.cmd("highlight ChineseColorLangHuaGreenBackground  ctermbg=151 guibg=#92b3a5 cterm=italic gui=italic")
+end
+
+M.apply()
+
+return M

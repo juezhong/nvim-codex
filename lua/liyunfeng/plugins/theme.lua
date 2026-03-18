@@ -62,6 +62,7 @@ return {
             },
         }
         require('onedark').load()
+        require("liyunfeng.UserColors.ChineseColors").apply()
 
     end
 }
